@@ -1,0 +1,42 @@
+---
+export interface StatItem {
+  value: string;
+  label: string;
+  source: string;
+  year: string;
+}
+
+interface Props {
+  stats: StatItem[];
+  heading?: string;
+}
+
+const { stats, heading } = Astro.props;
+---
+
+{stats && stats.length > 0 && (
+  <div class="my-8">
+    {heading && (
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B] mb-3">
+        {heading}
+      </p>
+    )}
+    <dl class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#E2E8F0] bg-white">
+      {stats.map((stat) => (
+        <div class="border-r border-b border-[#E2E8F0] p-5 sm:p-6 flex flex-col justify-between gap-3">
+          <div>
+            <dd class="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A]">
+              {stat.value}
+            </dd>
+            <dt class="mt-1.5 text-sm font-medium leading-snug text-[#334155]">
+              {stat.label}
+            </dt>
+          </div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#64748B] pt-2 border-t border-[#F1F5F9]">
+            {stat.source} ({stat.year})
+          </p>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}

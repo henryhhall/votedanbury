@@ -1,0 +1,247 @@
+---
+export interface EntityTopic {
+  name: string;
+  sameAs?: string;
+}
+
+export interface CitationItem {
+  name?: string;
+  label?: string;
+  institution?: string;
+  year?: string;
+  url: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface ArticleSchemaInput {
+  type?: 'Article' | 'TechArticle' | 'BlogPosting' | 'NewsArticle';
+  title: string;
+  description?: string;
+  url?: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName?: string;
+  authorUrl?: string;
+  authorJobTitle?: string;
+  authorSameAs?: string[];
+  about?: EntityTopic[];
+  citations?: CitationItem[];
+  speakableSelectors?: string[];
+}
+
+export interface Props {
+  pageTitle?: string;
+  pageDescription?: string;
+  pageUrl?: string;
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'FAQPage';
+  about?: EntityTopic[];
+  faq?: FaqItem[];
+  article?: ArticleSchemaInput;
+  breadcrumbs?: BreadcrumbItem[];
+  speakableSelectors?: string[];
+}
+
+const {
+  pageTitle,
+  pageDescription,
+  pageUrl,
+  pageType = 'WebPage',
+  about = [],
+  faq,
+  article,
+  breadcrumbs,
+  speakableSelectors = ['.geo-direct-answer', '.geo-summary', 'article h2 + p', 'main h1'],
+} = Astro.props;
+
+const siteUrl = (Astro.site?.toString() || 'https://votedanbury.org').replace(/\/+$/, '');
+const resolvedPageUrl = (
+  pageUrl ||
+  article?.url ||
+  new URL(Astro.url.pathname, `${siteUrl}/`).toString()
+).replace(/\/+$/, '') || siteUrl;
+
+const orgId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+const webpageId = `${resolvedPageUrl}#webpage`;
+const breadcrumbId = `${resolvedPageUrl}#breadcrumb`;
+const articleId = `${resolvedPageUrl}#article`;
+
+const graph: Record<string, unknown>[] = [];
+
+// 1. Organization (VoteDanbury — Danbury, Connecticut)
+graph.push({
+  '@type': 'Organization',
+  '@id': orgId,
+  name: 'VoteDanbury',
+  url: siteUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/favicon.svg`,
+  },
+  description:
+    'Independent, citation-backed voter education on Danbury, Connecticut local issues and state policy from a pragmatic Democratic perspective.',
+  areaServed: [
+    {
+      '@type': 'City',
+      name: 'Danbury, Connecticut',
+      sameAs: 'https://www.wikidata.org/wiki/Q49198',
+    },
+    {
+      '@type': 'State',
+      name: 'Connecticut',
+      sameAs: 'https://www.wikidata.org/wiki/Q779',
+    },
+  ],
+});
+
+// 2. WebSite
+graph.push({
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: siteUrl,
+  name: 'VoteDanbury',
+  description:
+    'Danbury, Connecticut voter education, local policy dossiers, and Hartford representation tracker.',
+  inLanguage: 'en-US',
+  publisher: { '@id': orgId },
+});
+
+// 3. WebPage
+const defaultAbout: EntityTopic[] = [
+  { name: 'Danbury, Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q49198' },
+  { name: 'Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q779' },
+];
+const pageTopics = about.length > 0 ? about : defaultAbout;
+
+graph.push({
+  '@type': pageType,
+  '@id': webpageId,
+  url: resolvedPageUrl,
+  ...(pageTitle ? { name: pageTitle } : {}),
+  ...(pageDescription ? { description: pageDescription } : {}),
+  inLanguage: 'en-US',
+  isPartOf: { '@id': websiteId },
+  publisher: { '@id': orgId },
+  ...(breadcrumbs && breadcrumbs.length > 0 ? { breadcrumb: { '@id': breadcrumbId } } : {}),
+  about: pageTopics.map((topic) => ({
+    '@type': 'Thing',
+    name: topic.name,
+    ...(topic.sameAs ? { sameAs: topic.sameAs } : {}),
+  })),
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: article?.speakableSelectors || speakableSelectors,
+  },
+});
+
+// 4. Optional Article + Person (Author)
+if (article) {
+  const authorName = article.authorName || 'VoteDanbury Editorial Team';
+  const authorId = article.authorUrl
+    ? `${article.authorUrl.replace(/\/+$/, '')}/#author`
+    : `${resolvedPageUrl}#author`;
+
+  graph.push({
+    '@type': 'Person',
+    '@id': authorId,
+    name: authorName,
+    ...(article.authorUrl ? { url: article.authorUrl } : {}),
+    ...(article.authorJobTitle ? { jobTitle: article.authorJobTitle } : {}),
+    ...(article.authorSameAs && article.authorSameAs.length > 0
+      ? { sameAs: article.authorSameAs }
+      : {}),
+    worksFor: { '@id': orgId },
+  });
+
+  const articleTopics =
+    article.about && article.about.length > 0 ? article.about : pageTopics;
+
+  graph.push({
+    '@type': article.type || 'Article',
+    '@id': articleId,
+    isPartOf: { '@id': websiteId },
+    mainEntityOfPage: { '@id': webpageId },
+    headline: article.title,
+    ...(article.description ? { description: article.description } : {}),
+    url: resolvedPageUrl,
+    inLanguage: 'en-US',
+    datePublished: article.datePublished,
+    dateModified: article.dateModified || article.datePublished,
+    author: { '@id': authorId },
+    publisher: { '@id': orgId },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: article.speakableSelectors || [
+        '.geo-direct-answer',
+        '.geo-summary',
+        'article h2 + p',
+      ],
+    },
+    about: articleTopics.map((topic) => ({
+      '@type': 'Thing',
+      name: topic.name,
+      ...(topic.sameAs ? { sameAs: topic.sameAs } : {}),
+    })),
+    ...(article.citations && article.citations.length > 0
+      ? {
+          citation: article.citations.map((c) => ({
+            '@type': 'CreativeWork',
+            name:
+              c.name ||
+              [c.label, c.institution, c.year].filter(Boolean).join(' — '),
+            url: c.url,
+          })),
+        }
+      : {}),
+  });
+}
+
+// 5. Optional FAQPage
+if (faq && faq.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${resolvedPageUrl}#faq`,
+    isPartOf: { '@id': article ? articleId : webpageId },
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+// 6. Optional BreadcrumbList
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId,
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.name,
+      item: b.url.startsWith('http')
+        ? b.url
+        : `${siteUrl}${b.url.startsWith('/') ? b.url : `/${b.url}`}`,
+    })),
+  });
+}
+
+const schemaPayload = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schemaPayload)} />

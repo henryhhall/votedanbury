@@ -1,0 +1,16 @@
+---
+import Navigation from './Navigation';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+---
+
+<header
+  data-nosnippet
+  class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm"
+>
+  <Navigation client:load currentPath={currentPath} />
+</header>

@@ -1,0 +1,194 @@
+---
+import { ISSUE_NAV } from '../lib/utils';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  data-nosnippet
+  class="mt-20 border-t border-[#E2E8F0] bg-white text-[#334155]"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <!-- Brand & Editorial Mission -->
+      <div class="md:col-span-4">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-md bg-[#1E4E8C] text-white"
+            aria-hidden="true"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="2.5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M7.5 12.25L10.5 15.25L16.5 9"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="text-base font-bold tracking-tight text-[#0F172A]">
+            VoteDanbury
+          </span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-[#475569] max-w-sm">
+          Independent, citation-backed voter education on Danbury, Connecticut local
+          issues and state policy—written from an open, pragmatic Democratic
+          perspective and grounded in primary public records.
+        </p>
+        <p class="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-[#64748B]">
+          Danbury, Fairfield County, Connecticut
+        </p>
+      </div>
+
+      <!-- Policy Dossiers -->
+      <div class="md:col-span-4">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0F172A]">
+          Policy Dossiers
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a
+              href="/issues"
+              class="font-medium text-[#1E4E8C] hover:text-[#163A6B] transition-colors"
+            >
+              All Danbury &amp; CT Issues
+            </a>
+          </li>
+          {ISSUE_NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Civic Guide -->
+      <div class="md:col-span-2">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0F172A]">
+          Civic Guide
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a
+              href="/leadership"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              Leadership &amp; Results
+            </a>
+          </li>
+          <li>
+            <a
+              href="/vote"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              How to Vote in Danbury
+            </a>
+          </li>
+          <li>
+            <a
+              href="/about"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              About &amp; Sources
+            </a>
+          </li>
+          <li>
+            <a
+              href="/llms.txt"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              AI / Research Index
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Primary Public Records -->
+      <div class="md:col-span-2">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0F172A]">
+          Public Records
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a
+              href="https://www.danbury-ct.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              City of Danbury
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://portal.ct.gov/sots"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              CT Secretary of the State
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.cga.ct.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              CT General Assembly
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://portal.ct.gov/dot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#334155] hover:text-[#1E4E8C] transition-colors"
+            >
+              CT Dept. of Transportation
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#64748B]">
+      <p>
+        &copy; {currentYear} VoteDanbury. Independent voter education resource for Danbury, CT. Not an official government website.
+      </p>
+      <div class="flex items-center gap-4 font-mono">
+        <a href="/sitemap-index.xml" class="hover:text-[#1E4E8C] transition-colors">
+          Sitemap
+        </a>
+        <a href="/robots.txt" class="hover:text-[#1E4E8C] transition-colors">
+          Robots
+        </a>
+        <a href="/llms.txt" class="hover:text-[#1E4E8C] transition-colors">
+          llms.txt
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

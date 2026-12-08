@@ -1,0 +1,179 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const {
+  caption = 'How Danbury City Hall and the Hartford legislative delegation convert majority-caucus representation into state aid, federal highway matches, and local capital investment (2024-2026 public records).',
+} = Astro.props;
+---
+
+<figure class="my-8 bg-white border border-[#E2E8F0] rounded-md p-5 sm:p-6">
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E2E8F0]">
+    <span class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+      Danbury Funding &amp; Governance Pipeline
+    </span>
+    <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#64748B]">
+      Local to Hartford to Federal Match
+    </span>
+  </div>
+
+  <div class="mt-5 overflow-x-auto">
+    <svg
+      viewBox="0 0 920 250"
+      class="w-full min-w-[640px] h-auto"
+      role="img"
+      aria-labelledby="civic-diagram-title civic-diagram-desc"
+    >
+      <title id="civic-diagram-title">
+        Danbury Local-to-Hartford Funding and Decision Pipeline
+      </title>
+      <desc id="civic-diagram-desc">
+        Four-stage civic governance diagram showing Danbury City Hall priorities moving through the Hartford legislative delegation into the Connecticut biennial budget and federal grant matches, resulting in local school, road, and tax-stability outcomes.
+      </desc>
+
+      <defs>
+        <marker
+          id="pipeline-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 8 5 L 0 9 z" fill="#1E4E8C" />
+        </marker>
+      </defs>
+
+      <!-- Subtle grid baseline -->
+      <line x1="20" y1="224" x2="900" y2="224" stroke="#E2E8F0" stroke-width="1" />
+
+      <!-- Stage 1: City Hall -->
+      <g>
+        <rect x="20" y="24" width="196" height="176" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+        <rect x="20" y="24" width="196" height="4" rx="2" fill="#1E4E8C" />
+        <text x="36" y="52" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#1E4E8C" letter-spacing="0.08em">
+          01 / CITY HALL
+        </text>
+        <text x="36" y="76" font-family="Geist Sans, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">
+          Danbury Priorities
+        </text>
+        <text x="36" y="102" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          Mayor Roberto Alves &amp;
+        </text>
+        <text x="36" y="119" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          City Council (D) set
+        </text>
+        <text x="36" y="136" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          school, paving &amp; zoning
+        </text>
+        <text x="36" y="153" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          capital requests.
+        </text>
+        <text x="36" y="183" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#0F172A">
+          24.99 FY25-26 mill rate
+        </text>
+      </g>
+
+      <!-- Connector 1 -> 2 -->
+      <line x1="216" y1="112" x2="246" y2="112" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#pipeline-arrow)" />
+
+      <!-- Stage 2: Hartford Delegation -->
+      <g>
+        <rect x="248" y="24" width="196" height="176" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+        <rect x="248" y="24" width="196" height="4" rx="2" fill="#1E4E8C" />
+        <text x="264" y="52" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#1E4E8C" letter-spacing="0.08em">
+          02 / HARTFORD
+        </text>
+        <text x="264" y="76" font-family="Geist Sans, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">
+          In the Majority Room
+        </text>
+        <text x="264" y="102" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          Sen. Kushner &amp; House
+        </text>
+        <text x="264" y="119" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          delegation negotiate
+        </text>
+        <text x="264" y="136" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          ECS, SEED special ed &amp;
+        </text>
+        <text x="264" y="153" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          state bonding packages.
+        </text>
+        <text x="264" y="183" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#0F172A">
+          5 of 6 seats in majority
+        </text>
+      </g>
+
+      <!-- Connector 2 -> 3 -->
+      <line x1="444" y1="112" x2="474" y2="112" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#pipeline-arrow)" />
+
+      <!-- Stage 3: State Budget & Federal Grants -->
+      <g>
+        <rect x="476" y="24" width="196" height="176" rx="6" fill="#EFF5FC" stroke="#1E4E8C" stroke-width="1.4" />
+        <rect x="476" y="24" width="196" height="4" rx="2" fill="#1E4E8C" />
+        <text x="492" y="52" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#1E4E8C" letter-spacing="0.08em">
+          03 / APPROPRIATIONS
+        </text>
+        <text x="492" y="76" font-family="Geist Sans, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">
+          State &amp; Federal Aid
+        </text>
+        <text x="492" y="102" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          +$47.3M FY26-27 state
+        </text>
+        <text x="492" y="119" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          aid hike, $2M Franklin
+        </text>
+        <text x="492" y="136" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          St. bridge bond &amp; 90%
+        </text>
+        <text x="492" y="153" font-family="Geist Sans, sans-serif" font-size="12" fill="#334155">
+          federal I-84 Flex match.
+        </text>
+        <text x="492" y="183" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#1E4E8C">
+          $250M+ 3-year total
+        </text>
+      </g>
+
+      <!-- Connector 3 -> 4 -->
+      <line x1="672" y1="112" x2="702" y2="112" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#pipeline-arrow)" />
+
+      <!-- Stage 4: Local Results -->
+      <g>
+        <rect x="704" y="24" width="196" height="176" rx="6" fill="#0F172A" stroke="#0F172A" stroke-width="1.2" />
+        <rect x="704" y="24" width="196" height="4" rx="2" fill="#60A5FA" />
+        <text x="720" y="52" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="#93C5FD" letter-spacing="0.08em">
+          04 / DANBURY RESULTS
+        </text>
+        <text x="720" y="76" font-family="Geist Sans, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">
+          On-the-Ground Impact
+        </text>
+        <text x="720" y="102" font-family="Geist Sans, sans-serif" font-size="12" fill="#CBD5E1">
+          DHS West open (1,400
+        </text>
+        <text x="720" y="119" font-family="Geist Sans, sans-serif" font-size="12" fill="#CBD5E1">
+          seats), 15 mi/yr paving,
+        </text>
+        <text x="720" y="136" font-family="Geist Sans, sans-serif" font-size="12" fill="#CBD5E1">
+          $17M streetscape &amp;
+        </text>
+        <text x="720" y="153" font-family="Geist Sans, sans-serif" font-size="12" fill="#CBD5E1">
+          lower property tax load.
+        </text>
+        <text x="720" y="183" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#93C5FD">
+          Direct relief for families
+        </text>
+      </g>
+
+      <!-- Bottom caption labels -->
+      <text x="20" y="242" font-family="Geist Mono, monospace" font-size="10" fill="#64748B">
+        Sources: City of Danbury (2025), CT House Democrats / CGA (June 2025), CTDOT (Feb 2026)
+      </text>
+    </svg>
+  </div>
+
+  <figcaption class="mt-4 text-xs leading-relaxed text-[#64748B]">
+    {caption}
+  </figcaption>
+</figure>

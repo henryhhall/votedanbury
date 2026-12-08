@@ -1,0 +1,73 @@
+---
+interface Props {
+  prosTitle?: string;
+  prosArguments: string[];
+  consTitle?: string;
+  consArguments: string[];
+  democraticAppraisal: string;
+}
+
+const {
+  prosTitle = 'Case in Favor',
+  prosArguments,
+  consTitle = 'Concerns and Tradeoffs',
+  consArguments,
+  democraticAppraisal,
+} = Astro.props;
+---
+
+<section class="my-10" aria-labelledby="policy-tradeoffs-heading">
+  <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-4 border-b border-[#E2E8F0]">
+    <h2 id="policy-tradeoffs-heading" class="text-2xl font-bold tracking-tight text-[#0F172A]">
+      Both Sides of the Record
+    </h2>
+    <span class="font-mono text-xs uppercase tracking-[0.12em] text-[#64748B]">
+      Steel-manned arguments &amp; appraisal
+    </span>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#1E4E8C] rounded-md p-6">
+      <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+        {prosTitle}
+      </h3>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-[#334155]">
+        {prosArguments.map((item) => (
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]"
+              aria-hidden="true"
+            />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#475569] rounded-md p-6">
+      <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#334155]">
+        {consTitle}
+      </h3>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-[#334155]">
+        {consArguments.map((item) => (
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#64748B]"
+              aria-hidden="true"
+            />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-6 bg-[#EFF5FC] border border-[#CBD5E1] border-l-4 border-l-[#1E4E8C] rounded-md p-6">
+    <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+      Pragmatic Democratic Appraisal
+    </h3>
+    <p class="mt-2.5 text-base leading-relaxed text-[#0F172A] max-w-[70ch]">
+      {democraticAppraisal}
+    </p>
+  </div>
+</section>

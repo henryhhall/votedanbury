@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatStrip from '../components/StatStrip.astro';
+
+const votingStats = [
+  {
+    value: '14 Days',
+    label: 'In-person Early Voting window established in Connecticut general elections',
+    source: 'CT Secretary of the State',
+    year: '2024-2026',
+  },
+  {
+    value: '58% - 42%',
+    label: 'Voter approval margin for CT No-Excuse Absentee Voting constitutional amendment',
+    source: 'Ballotpedia',
+    year: 'Nov 2024',
+  },
+  {
+    value: '29th State',
+    label: 'Connecticut rank adopting universal No-Excuse Absentee Voting under HB 5001',
+    source: 'NCSL / Ballotpedia',
+    year: 'May 2026',
+  },
+  {
+    value: '250 ft',
+    label: 'HB 5001 buffer restricting federal law enforcement near polls without court order/state permission',
+    source: 'NCSL 2026 Election Enactments',
+    year: '2026',
+  },
+];
+
+const faq = [
+  {
+    question: 'Do Danbury voters need an excuse to vote by absentee ballot in 2026?',
+    answer:
+      'No. Following the November 2024 constitutional amendment approved by Connecticut voters 58% to 42%, Governor Ned Lamont signed HB 5001 in May 2026, making Connecticut the 29th state with universal no-excuse absentee voting. Any registered Danbury voter can request an absentee ballot without citing a specific statutory excuse.',
+  },
+  {
+    question: 'What happens if there is a clerical error on my absentee ballot envelope?',
+    answer:
+      'Connecticut HB 5001 (enacted May 2026) created a formal ballot cure process. If a voter submits an absentee ballot with a correctable technical or signature issue on the outer envelope, local election officials follow statutory notice procedures allowing the voter to cure the defect so the ballot can be counted.',
+  },
+  {
+    question: 'How does Early Voting work for Danbury residents?',
+    answer:
+      'Connecticut implemented in-person Early Voting beginning in 2024, providing 14 days of early voting ahead of general elections at designated municipal locations administered by the Danbury Registrars of Voters. Voters can confirm hours, locations, and registration status through the Connecticut Secretary of the State and City of Danbury websites.',
+  },
+];
+
+const schema = {
+  pageType: 'FAQPage' as const,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'How to Vote in Danbury', url: '/vote' },
+  ],
+  about: [
+    { name: 'Danbury, Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q49198' },
+    { name: 'Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q779' },
+  ],
+  faq,
+};
+---
+
+<BaseLayout
+  title="How to Vote in Danbury, CT (2026) | VoteDanbury"
+  description="Practical Danbury, CT voter guide: registration, 14-day Early Voting, May 2026 HB 5001 No-Excuse Absentee Voting, and ballot cure rules."
+  schema={schema}
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Header -->
+    <header class="pb-8 border-b border-[#E2E8F0]">
+      <nav aria-label="Breadcrumb" class="mb-4 font-mono text-xs text-[#64748B]" data-nosnippet>
+        <a href="/" class="hover:text-[#1E4E8C] transition-colors">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-[#0F172A]">How to Vote in Danbury</span>
+      </nav>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+            Danbury Civic Action &amp; Election Rules
+          </p>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-[#0F172A]">
+            How to Vote in Danbury, Connecticut
+          </h1>
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#334155]">
+            Connecticut expanded ballot access in both 2024 and 2026. Use this practical checklist to verify your Danbury registration, cast a ballot during the 14-day Early Voting window, or use Connecticut's new universal No-Excuse Absentee Voting law.
+          </p>
+        </div>
+        <time datetime="2026-12-08" class="font-mono text-xs text-[#64748B] shrink-0">
+          Verified: December 8, 2026
+        </time>
+      </div>
+    </header>
+
+    <!-- GEO Key Takeaways -->
+    <aside class="geo-summary my-8" aria-label="Key Takeaways">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+        Key Takeaways
+      </p>
+      <ul class="mt-3 space-y-2 text-sm sm:text-base leading-relaxed text-[#0F172A]">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Danbury residents can check registration, look up polling places, and register online through the official Connecticut Secretary of the State portal.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Connecticut offers 14 days of in-person Early Voting for general elections, administered locally by Danbury's Registrars of Voters.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Under May 2026's HB 5001, any registered Danbury voter can request a no-excuse absentee ballot and use the new statutory ballot cure process if an envelope error occurs.</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Verified Stats -->
+    <StatStrip stats={votingStats} heading="Connecticut & Danbury Voting Access Milestones" />
+
+    <!-- Section 1: Ways to Vote Direct Answer & Table -->
+    <section class="py-8 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+        How do Danbury residents use early voting and no-excuse absentee voting in Connecticut?
+      </h2>
+      <p class="geo-direct-answer mt-3 max-w-[70ch]">
+        Connecticut voting access is a three-option system that allows registered Danbury residents to cast ballots on Election Day at their assigned ward polling place, in person during the 14-day Early Voting window, or by mail through universal No-Excuse Absentee Voting enacted under May 2026's HB 5001.
+      </p>
+
+      <div class="mt-6 overflow-x-auto bg-white border border-[#E2E8F0] rounded-md">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#CBD5E1] bg-[#F8FAFC]">
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Voting Method</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Eligibility</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Key Rule / Window</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Administering Office</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0]">
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#0F172A]">14-Day Early Voting</td>
+              <td class="py-3.5 px-4 text-[#334155]">All registered Danbury voters</td>
+              <td class="py-3.5 px-4 text-[#334155]">14 days before general elections (in person; same-day registration available during early voting)</td>
+              <td class="py-3.5 px-4 text-[#475569]">Danbury Registrars of Voters</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#0F172A]">No-Excuse Absentee Voting (HB 5001)</td>
+              <td class="py-3.5 px-4 text-[#334155]">All registered Danbury voters (no excuse needed)</td>
+              <td class="py-3.5 px-4 text-[#334155]">Enacted May 2026; includes statutory ballot cure process for minor envelope/signature issues</td>
+              <td class="py-3.5 px-4 text-[#475569]">Danbury Town Clerk &amp; CT SOTS</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#0F172A]">Election Day In-Person</td>
+              <td class="py-3.5 px-4 text-[#334155]">Registered voters (plus Election Day Registration)</td>
+              <td class="py-3.5 px-4 text-[#334155]">Assigned Danbury ward polling place; polls open 6:00 AM to 8:00 PM in CT elections</td>
+              <td class="py-3.5 px-4 text-[#475569]">Danbury Registrars of Voters</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Official Action Checklist (2-column) -->
+    <section class="py-10 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl font-bold tracking-tight text-[#0F172A]">
+        Step-by-Step Danbury Voter Checklist
+      </h2>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#1E4E8C] rounded-md p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#1E4E8C]">
+              Step 01 &middot; Registration &amp; Polling Lookup
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-[#0F172A]">
+              Verify Your Registration with CT Secretary of the State
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+              Confirm your Danbury residential address, party enrollment (required for party primaries), and assigned ward polling location through the Connecticut Secretary of the State voter portal.
+            </p>
+          </div>
+          <a
+            href="https://portal.ct.gov/sots"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center text-sm font-semibold text-[#1E4E8C] hover:text-[#163A6B]"
+          >
+            Open CT Secretary of the State Portal &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#1E4E8C] rounded-md p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#1E4E8C]">
+              Step 02 &middot; Local Election Logistics
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-[#0F172A]">
+              Check Danbury City Hall &amp; Registrars Updates
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+              Danbury's Registrars of Voters and Town Clerk publish local Early Voting room locations, absentee ballot drop-box details, sample ballots, and municipal referendum notices on the official city portal.
+            </p>
+          </div>
+          <a
+            href="https://www.danbury-ct.gov/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center text-sm font-semibold text-[#1E4E8C] hover:text-[#163A6B]"
+          >
+            Visit City of Danbury Official Site &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#475569] rounded-md p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#475569]">
+              Step 03 &middot; 2026 Ballot Protections
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-[#0F172A]">
+              Know Your Rights Under HB 5001
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+              Signed in May 2026, HB 5001 guarantees universal no-excuse absentee voting, establishes a ballot cure process for minor envelope defects, and restricts federal law enforcement within 250 feet of polling sites without a court order or state permission (<a href="https://www.ncsl.org/elections-and-campaigns/2026-election-enactments" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] underline decoration-[#1E4E8C]/30">NCSL, 2026</a>; <a href="https://ballotpedia.org/Connecticut_election_preview,_2026" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] underline decoration-[#1E4E8C]/30">Ballotpedia, Sept 2026</a>).
+            </p>
+          </div>
+          <a
+            href="/issues/connecticut-state-issues"
+            class="inline-flex items-center text-sm font-semibold text-[#1E4E8C] hover:text-[#163A6B]"
+          >
+            Read Connecticut State Issues Dossier &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#475569] rounded-md p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#475569]">
+              Step 04 &middot; Year-Round Civic Participation
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-[#0F172A]">
+              Testify on Budgets, Zoning &amp; State Bills
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+              Danbury residents can submit written testimony to Connecticut General Assembly committees online and attend Danbury Planning &amp; Zoning or City Council public hearings on local projects like The Summit data center proposal and annual school budgets.
+            </p>
+          </div>
+          <a
+            href="/leadership"
+            class="inline-flex items-center text-sm font-semibold text-[#1E4E8C] hover:text-[#163A6B]"
+          >
+            See Your Danbury &amp; Hartford Officials &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-10 border-t border-[#E2E8F0]" aria-labelledby="vote-faq-heading">
+      <h2 id="vote-faq-heading" class="text-2xl font-bold tracking-tight text-[#0F172A]">
+        Frequently Asked Voting Questions
+      </h2>
+      <div class="mt-6 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+        {faq.map((item) => (
+          <div class="py-5">
+            <h3 class="text-base sm:text-lg font-semibold text-[#0F172A]">{item.question}</h3>
+            <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#334155] max-w-[68ch]">
+              {item.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

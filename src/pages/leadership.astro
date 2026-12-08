@@ -1,0 +1,395 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatStrip from '../components/StatStrip.astro';
+import CivicDiagram from '../components/CivicDiagram.astro';
+
+const leadershipStats = [
+  {
+    value: '+$47.3M',
+    label: 'Increase in Danbury state aid secured in the June 2025 FY26-27 biennial budget',
+    source: 'CT House Democrats / CGA',
+    year: 'June 2025',
+  },
+  {
+    value: '$250M+',
+    label: 'Total 3-year state education funding, grants, bonding, and reimbursements for Danbury',
+    source: 'CT House Democrats / CGA',
+    year: 'June 2025',
+  },
+  {
+    value: '24.99',
+    label: 'FY25-26 Danbury mill rate (+2.28%, below inflation), among Connecticut lowest-taxed cities',
+    source: 'City of Danbury',
+    year: '2025',
+  },
+  {
+    value: '15 mi/yr',
+    label: 'Annual municipal road paving in FY25-26, nearly double the prior 8 miles per year',
+    source: 'City of Danbury',
+    year: '2025',
+  },
+];
+
+const delegation = [
+  {
+    office: 'State Senate District 24',
+    official: 'Julie Kushner',
+    party: 'D',
+    area: 'Danbury, New Fairfield, Ridgefield',
+    status: 'Re-elected Nov 3, 2026',
+    sourceUrl: 'https://ballotpedia.org/Julie_Kushner',
+  },
+  {
+    office: 'State House District 2',
+    official: 'Raghib Allie-Brennan',
+    party: 'D',
+    area: 'Bethel, Danbury',
+    status: 'Re-elected Nov 3, 2026',
+    sourceUrl: 'https://www2.cbia.com/ga/Bethel_CT_Candidates/-A2,-A,-ABethel',
+  },
+  {
+    office: 'State House District 109',
+    official: 'Farley Santos',
+    party: 'D',
+    area: 'Danbury',
+    status: 'Re-elected Nov 3, 2026',
+    sourceUrl: 'https://ballotpedia.org/Connecticut_House_of_Representatives_elections,_2026',
+  },
+  {
+    office: 'State House District 110',
+    official: 'Bob Godfrey',
+    party: 'D',
+    area: 'Danbury (serving since 1989)',
+    status: 'Re-elected Nov 3, 2026',
+    sourceUrl: 'https://ballotpedia.org/Bob_Godfrey',
+  },
+  {
+    office: 'State House District 138',
+    official: 'Kenneth Gucker',
+    party: 'D',
+    area: 'Danbury',
+    status: 'Re-elected Nov 3, 2026',
+    sourceUrl: 'https://ballotpedia.org/Connecticut_House_of_Representatives_District_138',
+  },
+  {
+    office: 'State House District 108',
+    official: 'Pat Callahan',
+    party: 'R',
+    area: 'Danbury, New Fairfield, New Milford, Sherman',
+    status: 'Re-elected Nov 3, 2026',
+    sourceUrl: 'https://ballotpedia.org/Pat_Callahan',
+  },
+];
+
+const fundingTracker = [
+  {
+    program: 'FY26-27 Biennial State Aid Increase (ECS, Special Ed, PILOT, Municipal Grants, Town Road Aid)',
+    amount: '+$47.3M',
+    impact: 'Helps offset local school and municipal operating costs without sharp mill-rate spikes.',
+    source: 'CT House Democrats / CGA (June 2025)',
+  },
+  {
+    program: 'Three-Year Cumulative State Education Aid, Grants, Bonding & Reimbursements',
+    amount: '$250M+',
+    impact: 'Sustains Danbury Public Schools (38% multilingual learners) and city capital projects.',
+    source: 'CT House Democrats / CGA (June 2025)',
+  },
+  {
+    program: 'CTDOT I-84 Flex Lane (Exits 3 to 7) & Route 7 Southbound Merge',
+    amount: '$250M (90% federal)',
+    impact: 'Targets peak-hour congestion across Danbury with 90% federal / 10% state funding.',
+    source: 'CTDOT (Oct 2025 / Feb 2026)',
+  },
+  {
+    program: 'Franklin Street Extension Bridge Replacement State Bonding',
+    amount: '$2.0M',
+    impact: '$500K (Oct 2024) plus $1.5M (Aug 2025) in state bonding, shielding local property taxpayers.',
+    source: 'Rep. Farley Santos / State Bond Commission (Aug 2026)',
+  },
+  {
+    program: 'Downtown Danbury Streetscape Renaissance (Phases 2A/2B)',
+    amount: '$17.0M',
+    impact: 'Rebuilds pedestrian corridors, lighting, and Main Street infrastructure.',
+    source: 'Westfair (Mar 2026)',
+  },
+];
+
+const faq = [
+  {
+    question: 'Who represents Danbury in City Hall and the Connecticut General Assembly?',
+    answer:
+      'Danbury City Hall is led by Mayor Roberto Alves (D), re-elected in November 2025, alongside a Democratic City Council led by Council President Peter Buzaid. In Hartford, Danbury is represented by State Senator Julie Kushner (D-24) and State Representatives Raghib Allie-Brennan (D-2), Farley Santos (D-109), Bob Godfrey (D-110), Kenneth Gucker (D-138), and Pat Callahan (R-108).',
+  },
+  {
+    question: 'How much state funding has Danbury received from Hartford since 2024?',
+    answer:
+      'According to the June 2025 Connecticut House Democrats biennial budget release, Danbury secured a $47.3 million increase in state aid covering ECS, special education, PILOT, Municipal Grants-in-Aid, and Town Road Aid. Total state education funding, grants, bonding, and reimbursements for Danbury exceeded $250 million over three years.',
+  },
+  {
+    question: 'What local challenges remain unresolved despite increased state aid?',
+    answer:
+      'Increased state aid has not eliminated every budget or transit pressure in Danbury. Operating and staffing costs for Danbury Public Schools, including Danbury High School West, continue to climb while the ECS foundation amount stays frozen at $11,525 since 2013, and the Metro-North Danbury Branch remains single-track diesel.',
+  },
+];
+
+const schema = {
+  pageType: 'WebPage' as const,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Leadership & Results', url: '/leadership' },
+  ],
+  about: [
+    { name: 'Danbury, Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q49198' },
+    { name: 'Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q779' },
+    { name: 'Connecticut Senate', sameAs: 'https://www.wikidata.org/wiki/Q1494554' },
+    { name: 'Democratic Party (United States)', sameAs: 'https://www.wikidata.org/wiki/Q29552' },
+  ],
+  faq,
+};
+---
+
+<BaseLayout
+  title="Danbury Leadership & Hartford Results | VoteDanbury"
+  description="Who represents Danbury in City Hall and Hartford, plus the verified $47.3M state aid increase and $250M+ three-year funding tracker."
+  schema={schema}
+>
+  <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Header -->
+    <header class="pb-8 border-b border-[#E2E8F0]">
+      <nav aria-label="Breadcrumb" class="mb-4 font-mono text-xs text-[#64748B]" data-nosnippet>
+        <a href="/" class="hover:text-[#1E4E8C] transition-colors">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-[#0F172A]">Leadership &amp; Results</span>
+      </nav>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+            Representation &amp; Accountability
+          </p>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-[#0F172A]">
+            In the Room When Decisions Are Made
+          </h1>
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#334155]">
+            Local property taxes, school budgets, and road repairs in Danbury depend heavily on decisions negotiated inside Hartford's legislative majority. Here is who represents Danbury as of December 2026, what funding they delivered, and where unfinished work remains.
+          </p>
+        </div>
+        <time datetime="2026-12-08" class="font-mono text-xs text-[#64748B] shrink-0">
+          Verified: December 8, 2026
+        </time>
+      </div>
+    </header>
+
+    <!-- GEO Key Takeaways -->
+    <aside class="geo-summary my-8" aria-label="Key Takeaways">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+        Key Takeaways
+      </p>
+      <ul class="mt-3 space-y-2 text-sm sm:text-base leading-relaxed text-[#0F172A]">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Mayor Roberto Alves (D) won a second term in November 2025 alongside a Democratic City Council led by Council President Peter Buzaid, while holding direct Hartford influence as Chair of the Connecticut Democratic Party.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Five of Danbury's six Hartford legislative seats sit in the Democratic majority caucus following the November 3, 2026 general election.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Coordinated City Hall and delegation advocacy delivered a $47.3M FY26-27 state aid increase ($250M+ over three years) while holding the FY25-26 mill rate to 24.99.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Ongoing challenges remain on Danbury High School West staffing costs, the frozen $11,525 ECS foundation formula, and Metro-North Danbury Branch rail modernization.</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Verified Stats -->
+    <StatStrip stats={leadershipStats} heading="Verified Municipal & State Aid Metrics" />
+
+    <!-- Section 1: City Hall & Municipal Record -->
+    <section class="py-8 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+        Who leads Danbury City Hall and what is the municipal fiscal record?
+      </h2>
+      <p class="geo-direct-answer mt-3 max-w-[70ch]">
+        Danbury City Hall is led by Mayor Roberto Alves (D) and a Democratic City Council under Council President Peter Buzaid (D), elected together in November 2025. Their FY25-26 budget set the mill rate at 24.99, completed delayed municipal audits, invested $47.4 million in public safety, and doubled road paving to 15 miles annually.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#1E4E8C] rounded-md p-6">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#1E4E8C]">
+            Executive Leadership
+          </p>
+          <h3 class="mt-2 text-xl font-bold text-[#0F172A]">Mayor Roberto Alves (D)</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+            First elected in November 2023 and re-elected to a second term in November 2025 (<a href="https://tribunact.com/en/democrats-sweep-danbury-elections-alves-wins-second-term-as-mayor" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] underline decoration-[#1E4E8C]/30">Tribuna CT, Nov 2025</a>). Appointed Chair of the Connecticut Democratic Party by Governor Ned Lamont in November 2024 (<a href="https://ctmirror.org/2024/11/27/lamont-taps-danbury-mayor-roberto-alves-as-democratic-chair/" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] underline decoration-[#1E4E8C]/30">CT Mirror, Nov 2024</a>), giving Danbury direct access to statewide budget negotiations.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[#334155]">
+            In December 2026, Alves joined Connecticut's urban mayors in pitching a state housing funding compact to direct capital grants toward shovel-ready municipal housing projects (<a href="https://ctmirror.org/2026/12/02/ct-housing-mayors-prioritize-cities/" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] underline decoration-[#1E4E8C]/30">CT Mirror, Dec 2026</a>).
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#E2E8F0] border-t-2 border-t-[#475569] rounded-md p-6">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#334155]">
+            Legislative Body &amp; Budget Execution
+          </p>
+          <h3 class="mt-2 text-xl font-bold text-[#0F172A]">Danbury City Council (Council President Peter Buzaid, D)</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+            Following the November 2025 municipal sweep, the Democratic Council majority adopted an FY25-26 operating budget supporting $199.4 million in total public school resources ($172M direct appropriation, $12.8M in-kind, $1.5M capital, $4M carried-over state aid, and $9M+ in new state Alliance/ECS funds) (<a href="http://www.danbury-ct.gov/m/newsflash/Home/Detail/118" target="_blank" rel="noopener noreferrer" class="text-[#1E4E8C] underline decoration-[#1E4E8C]/30">City of Danbury, 2025</a>).
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[#334155]">
+            Local zoning updates completed in June 2026 aligned Danbury with Connecticut's HB 8002 housing law while maintaining the city's CGS 8-30g exemption.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Hartford Legislative Delegation Roster -->
+    <section class="py-10 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+        Who represents Danbury in the Connecticut General Assembly?
+      </h2>
+      <p class="geo-direct-answer mt-3 max-w-[70ch]">
+        Danbury's Hartford legislative delegation consists of one State Senator and five State Representatives verified in the November 3, 2026 general election. Five of those six legislators serve in the Democratic majority caucus, giving Danbury voting power on appropriations, bonding, energy, and transportation committees.
+      </p>
+
+      <div class="mt-6 overflow-x-auto bg-white border border-[#E2E8F0] rounded-md">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#CBD5E1] bg-[#F8FAFC]">
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">District</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Legislator</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Party</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Municipalities Covered</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">2026 Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0]">
+            {delegation.map((member) => (
+              <tr class="hover:bg-[#F8FAFC] transition-colors">
+                <td class="py-3.5 px-4 font-mono text-xs font-semibold text-[#0F172A]">{member.office}</td>
+                <td class="py-3.5 px-4 font-semibold text-[#0F172A]">
+                  <a
+                    href={member.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[#1E4E8C] hover:underline"
+                  >
+                    {member.official}
+                  </a>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-xs">
+                  <span
+                    class={`inline-block px-2 py-0.5 rounded font-semibold ${
+                      member.party === 'D'
+                        ? 'bg-[#EFF5FC] text-[#1E4E8C]'
+                        : 'bg-[#F1F5F9] text-[#475569]'
+                    }`}
+                  >
+                    {member.party}
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-[#334155]">{member.area}</td>
+                <td class="py-3.5 px-4 font-mono text-xs text-[#64748B]">{member.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Funding Pipeline & Tracker -->
+    <section class="py-10 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+        What verified state and federal funding has Danbury secured?
+      </h2>
+      <p class="geo-direct-answer mt-3 max-w-[70ch]">
+        Danbury's state and federal funding pipeline totals more than $250 million over three years in education aid, municipal grants, and state bonding, alongside CTDOT's $250 million I-84 Flex Lane funded 90 percent by federal highway dollars. Every line item below reflects published 2024 through 2026 public records.
+      </p>
+
+      <CivicDiagram />
+
+      <div class="mt-8 overflow-x-auto bg-white border border-[#E2E8F0] rounded-md">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#CBD5E1] bg-[#F8FAFC]">
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Program / Allocation</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Verified Amount</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Local Impact</th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">Primary Source</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0]">
+            {fundingTracker.map((row) => (
+              <tr class="hover:bg-[#F8FAFC]">
+                <td class="py-3.5 px-4 font-medium text-[#0F172A]">{row.program}</td>
+                <td class="py-3.5 px-4 font-mono font-semibold text-[#1E4E8C] whitespace-nowrap">{row.amount}</td>
+                <td class="py-3.5 px-4 text-[#334155]">{row.impact}</td>
+                <td class="py-3.5 px-4 font-mono text-xs text-[#64748B]">{row.source}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Honest Appraisal of Unresolved Challenges -->
+    <section class="py-10 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl font-bold tracking-tight text-[#0F172A]">
+        An Honest Appraisal: Why Majority Access Matters and What Remains Unfinished
+      </h2>
+      <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm sm:text-base leading-relaxed text-[#334155]">
+        <div class="bg-white border border-[#E2E8F0] rounded-md p-6 space-y-3">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+            Where Seat-at-the-Table Governance Delivers
+          </h3>
+          <p>
+            In Connecticut's General Assembly, budget line items for Education Cost Sharing (ECS), Special Education (SEED), PILOT, and State Bond Commission approvals are written inside majority caucus negotiations before floor votes happen. Having Danbury's mayor and five of six legislators in that room directly produced the $47.3 million FY26-27 aid increase and $2 million in Franklin Street Extension Bridge bonding.
+          </p>
+          <p>
+            When local leaders sit outside the majority, they can file protest votes and press releases, but they rarely rewrite funding formulas or hold bond allocations in the final budget draft.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#E2E8F0] rounded-md p-6 space-y-3">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#475569]">
+            Unresolved Challenges Requiring Sustained Pressure
+          </h3>
+          <p>
+            Honest reporting requires acknowledging what has not been fixed yet. Danbury Public Schools still faces steep operating and staffing costs as Danbury High School West ramps up and multilingual learner enrollment sits at 38%, while the state ECS foundation figure has stayed frozen at $11,525 since 2013 (well below its $16,500+ inflation-adjusted value).
+          </p>
+          <p>
+            Commuters also still wait on long-term rail investment: the Metro-North Danbury Branch remains a 24-mile single-track diesel line averaging 27 mph, and I-84 Flex Lane construction is not scheduled to begin until Summer 2028. Read our <a href="/issues/charter-schools" class="text-[#1E4E8C] font-medium hover:underline">public education dossier</a> and <a href="/issues/traffic-transit" class="text-[#1E4E8C] font-medium hover:underline">traffic and transit dossier</a> for full details.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-10 border-t border-[#E2E8F0]" aria-labelledby="leadership-faq-heading">
+      <h2 id="leadership-faq-heading" class="text-2xl font-bold tracking-tight text-[#0F172A]">
+        Frequently Asked Questions
+      </h2>
+      <div class="mt-6 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+        {faq.map((item) => (
+          <div class="py-5">
+            <h3 class="text-base sm:text-lg font-semibold text-[#0F172A]">{item.question}</h3>
+            <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#334155] max-w-[68ch]">
+              {item.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-6 text-sm">
+        <a href="/issues" class="font-semibold text-[#1E4E8C] hover:text-[#163A6B]">
+          Explore all 5 policy dossiers &rarr;
+        </a>
+        <a href="/vote" class="font-semibold text-[#1E4E8C] hover:text-[#163A6B]">
+          Check 2026 Danbury voting rules &rarr;
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

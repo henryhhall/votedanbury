@@ -1,0 +1,462 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface SourceGroup {
+  category: string;
+  items: Array<{
+    label: string;
+    institution: string;
+    year: string;
+    url: string;
+  }>;
+}
+
+const sourceGroups: SourceGroup[] = [
+  {
+    category: 'Charter Schools & Danbury Public Education',
+    items: [
+      {
+        label: 'Material Change to Danbury Prospect Charter School (Name Change & Elevate Charter Schools)',
+        institution: 'CT State Board of Education',
+        year: 'Apr 2023',
+        url: 'https://portal.ct.gov/-/media/sde/board/boardmaterials040523/material_change_to_danbury_prospect_charter_school_danbury.pdf',
+      },
+      {
+        label: 'Capital Preparatory Schools / Danbury Charter School Petition for Declaratory Ruling',
+        institution: 'CT State Board of Education',
+        year: 'Oct 2025',
+        url: 'https://portal.ct.gov/-/media/sde/board/boardmaterials100825/capital_preparatory_schools_petition_for_a_declaratory_ruling.pdf',
+      },
+      {
+        label: 'State Board of Education Affirms Legislative Authority Over Charter School Funding',
+        institution: 'CT Mirror',
+        year: 'Oct 10, 2025',
+        url: 'https://ctmirror.org/2025/10/10/charter-schools-ct-danbury-middletown-state-board-of-education-legislature/',
+      },
+      {
+        label: 'Danbury Voters Approve $208 Million Bond Referendum for Career Academy',
+        institution: 'CT Examiner',
+        year: 'June 8, 2022',
+        url: 'https://ctexaminer.com/2022/06/08/danbury-voters-approve-208-million-bond-referendum-for-career-academy/',
+      },
+      {
+        label: 'Danbury High School West Overview & 2024-25 Enrollment Citations',
+        institution: 'Danbury Public Schools / News-Times via Wikipedia',
+        year: '2025',
+        url: 'https://en.wikipedia.org/wiki/Danbury_High_School_West',
+      },
+      {
+        label: 'Testimony on HB 6864 (38% Multilingual Learners & FY25-26 BOE Request)',
+        institution: 'Mayor Roberto Alves, CGA Appropriations Committee',
+        year: 'Feb 18, 2025',
+        url: 'https://www.cga.ct.gov/2025/appdata/TMY/2025HB-06864-R000220-Alves,%20Roberto,%20Mayor-City%20of%20Danbury--TMY.PDF',
+      },
+      {
+        label: 'Danbury Charter School Funding Debate (Pro-Charter Perspective)',
+        institution: 'CT Mirror',
+        year: 'Mar 15, 2025',
+        url: 'https://ctmirror.org/2025/03/15/danbury-charter-school-deserves-funding-before-new-approvals/',
+      },
+      {
+        label: 'Danbury Charter School Debate: Students and Parents',
+        institution: 'CT Mirror',
+        year: 'May 7, 2023',
+        url: 'https://ctmirror.org/2023/05/07/danbury-ct-charter-school-debate-students-parents/',
+      },
+      {
+        label: 'Danbury School Finance 101 & Frozen $11,525 ECS Foundation Analysis',
+        institution: 'School & State Finance Project',
+        year: '2026',
+        url: 'https://schoolstatefinance.org/resource-assets/Danbury-School-Finance-101.pdf',
+      },
+      {
+        label: 'Adopted Budget for FYs 2026 and 2027 Education Funding Snapshot',
+        institution: 'School & State Finance Project',
+        year: '2025',
+        url: 'https://schoolstatefinance.org/hubfs/Reports/Adopted%20Budget%20for%20FYs%202026%20and%202027%20-%20Education%20Funding%20Snapshot.pdf',
+      },
+      {
+        label: 'Connecticut Special Education Funding Formula (SEED Grant)',
+        institution: 'CT Mirror',
+        year: 'Sept 7, 2025',
+        url: 'https://ctmirror.org/2025/09/07/ct-special-education-funding-2025/',
+      },
+    ],
+  },
+  {
+    category: 'Proposed Data Center & Connecticut Energy Policy',
+    items: [
+      {
+        label: 'Potential Danbury Data Center at The Summit Draws Rivington Resident Opposition',
+        institution: 'Patch Danbury',
+        year: 'Oct 27, 2026',
+        url: 'https://patch.com/connecticut/danbury/potential-danbury-data-center-draws-concerns-opposition',
+      },
+      {
+        label: 'CT Politics Update: Rep. Allie-Brennan Opposes Danbury Data Center & 2021 Tax Breaks',
+        institution: 'CT Mirror',
+        year: 'Oct 30, 2026',
+        url: 'https://ctmirror.org/2026/10/30/ct-politics-data-privacy-middle-east-policy/',
+      },
+      {
+        label: 'SB 245 Joint Favorable Report: Eliminating Certain Tax Incentives for Data Centers',
+        institution: 'Connecticut General Assembly',
+        year: '2026',
+        url: 'https://www.cga.ct.gov/2026/JFR/S/PDF/2026SB-00245-R00ET-JFR.PDF',
+      },
+      {
+        label: 'OLR Research Report 2026-R-0137 on Data Center Regulation and Incentives',
+        institution: 'CGA Office of Legislative Research',
+        year: 'Sept 14, 2026',
+        url: 'https://cga.ct.gov/2026/rpt/pdf/2026-R-0137.pdf',
+      },
+      {
+        label: 'PA 21-1 / HB 6514 Bill Summary: 20- and 30-Year Data Center Tax Exemptions',
+        institution: 'Connecticut General Assembly',
+        year: '2021',
+        url: 'https://www.cga.ct.gov/2021/SUM/PDF/2021SUM00001-R01HB-06514-SUM.PDF',
+      },
+      {
+        label: 'Connecticut Data Center Incentives Program Overview',
+        institution: 'AdvanceCT',
+        year: '2021-2026',
+        url: 'https://www.advancect.org/site-selection-and-certified-sites/incentives-and-programs/p/item/2131/data-center-incentives',
+      },
+      {
+        label: 'Danbury-Based FuelCell Energy Unveils 12.5MW Power Block for Data Centers',
+        institution: 'Westfair Business Journal',
+        year: 'Apr 8, 2026',
+        url: 'https://westfaironline.com/latest-news/danbury-based-fuelcell-energy-unveils-12-5mw-power-block-for-data-centers/',
+      },
+      {
+        label: 'What Are Fuel Cells? Connecticut Clean-Tech Context',
+        institution: 'CT Mirror',
+        year: 'Nov 9, 2026',
+        url: 'https://ctmirror.org/2026/11/09/what-are-fuel-cells/',
+      },
+      {
+        label: 'PURA Cuts Public Benefits Charge on Electric Bills Starting May 1, 2026',
+        institution: 'CT Mirror',
+        year: 'Apr 22, 2026',
+        url: 'https://ctmirror.org/2026/04/22/pura-cut-public-benefits-charge-electric-bills/',
+      },
+      {
+        label: 'Governor Lamont Announces Bonding Approved for Reduction in Public Benefit Costs',
+        institution: 'Office of Gov. Ned Lamont',
+        year: 'Sept 8, 2026',
+        url: 'https://portal.ct.gov/governor/news/press-releases/2026/09-2026/governor-lamont-announces-bonding-approved-for-reduction-in-public-benefit-costs',
+      },
+      {
+        label: 'Electricity Prices Falling in 2026 With Structural Supply Caveats',
+        institution: 'Connecticut Public',
+        year: 'Sept 17, 2026',
+        url: 'https://www.ctpublic.org/news/2026-09-17/in-an-election-year-cts-electricity-prices-are-falling',
+      },
+      {
+        label: 'Energy Bill SB 4 First Step Toward Lower Costs and Rate Stability',
+        institution: 'CBIA',
+        year: 'June 5, 2025',
+        url: 'https://www.cbia.com/news/issues-policies/energy-bill-first-step-lower-costs-stability/',
+      },
+    ],
+  },
+  {
+    category: 'Affordable Housing & Zoning',
+    items: [
+      {
+        label: '2024 Affordable Housing Appeals List (Danbury: 3,553 of 33,562 units = 10.59%)',
+        institution: 'CT Department of Housing',
+        year: '2024',
+        url: 'https://portal.ct.gov/-/media/doh/2024-affordable-appeals-list-for-on-line-v2.pdf',
+      },
+      {
+        label: 'OLR Report 2024-R-0144: CGS 8-30g Affordable Housing Appeals Procedure',
+        institution: 'CGA Office of Legislative Research',
+        year: '2024',
+        url: 'https://www.cga.ct.gov/2024/rpt/pdf/2024-R-0144.pdf',
+      },
+      {
+        label: 'Brookfield Draft Affordable Housing Plan & Regional 8-30g Percentages',
+        institution: 'Patch Brookfield',
+        year: 'Sept 2025',
+        url: 'https://patch.com/connecticut/brookfield/brookfield-planning-commission-reviews-draft-affordable-housing-plan-opens',
+      },
+      {
+        label: 'Governor Lamont Signs Compromise HB 8002 (PA 25-1) Housing Growth Law',
+        institution: 'CT Mirror',
+        year: 'Nov 26, 2025',
+        url: 'https://ctmirror.org/2025/11/26/hb-8002-housing-bill-lamont-law/',
+      },
+      {
+        label: 'Governor Lamont Statement on Final Legislative Approval of HB 8002',
+        institution: 'Office of Gov. Ned Lamont',
+        year: 'Nov 2025',
+        url: 'https://portal.ct.gov/governor/news/press-releases/2025/11-2025/governor-lamont-statement-on-final-legislative-approval-of-housing-bill',
+      },
+      {
+        label: 'Danbury Planning & Zoning Department (2023 POCD & June 2026 HB 8002 Amendments)',
+        institution: 'City of Danbury',
+        year: '2023-2026',
+        url: 'https://www.danbury-ct.gov/247/Planning-Zoning',
+      },
+      {
+        label: 'Connecticut Urban Mayors Pitch State Housing Funding Priority for Cities',
+        institution: 'CT Mirror',
+        year: 'Dec 2, 2026',
+        url: 'https://ctmirror.org/2026/12/02/ct-housing-mayors-prioritize-cities/',
+      },
+    ],
+  },
+  {
+    category: 'Traffic, Roads & Metro-North Transit',
+    items: [
+      {
+        label: 'CTDOT Announces $250M I-84 Flex Lane Between Exits 3 and 7 in Danbury',
+        institution: 'CT Department of Transportation',
+        year: 'Oct 2, 2025',
+        url: 'https://portal.ct.gov/dot/ctdot-press-releases/2025/ctdot-announces-innovative-flex-lane',
+      },
+      {
+        label: 'I-84 Flex Lane Project Details (State Project No. 0034-0364)',
+        institution: 'CT Department of Transportation',
+        year: 'Feb 2026',
+        url: 'https://portal.ct.gov/dot/projects/i-84-flex-lane/details',
+      },
+      {
+        label: 'Public Information Meetings on Proposed Flex Lane Along I-84 in Danbury',
+        institution: 'CT Department of Transportation',
+        year: 'Feb 2026',
+        url: 'https://portal.ct.gov/dot/ctdot-press-releases/2026/public-information-meetings-on-proposed-flex-lane-along-i-84-in-danbury',
+      },
+      {
+        label: 'Danbury Moves Forward With $17M Downtown Streetscape Revitalization Project',
+        institution: 'Westfair Business Journal',
+        year: 'Mar 30, 2026',
+        url: 'https://westfaironline.com/fairfield/danbury-moves-forward-with-streetscape-revitalization-project/',
+      },
+      {
+        label: 'Franklin Street Extension Bridge $2M State Bonding Update',
+        institution: 'State Rep. Farley Santos',
+        year: 'Aug 7, 2026',
+        url: 'https://www.housedems.ct.gov/santos/updates-state-rep-farley-santos-aug-7-2026',
+      },
+      {
+        label: 'A Better Danbury Branch of Metro-North: Ridership and Modernization Analysis',
+        institution: 'CT Mirror',
+        year: 'July 27, 2025',
+        url: 'https://ctmirror.org/2025/07/27/a-better-danbury-branch-of-metro-north/',
+      },
+      {
+        label: 'CTDOT Transit-Oriented Development Site Profiles (Danbury Branch)',
+        institution: 'CT Department of Transportation',
+        year: 'Feb 2026',
+        url: 'https://portal.ct.gov/dot/-/media/dot/projects/tod/ctdot_tod_siteprofiles_2026.pdf',
+      },
+      {
+        label: 'August 2025 Track and Grade-Crossing Rehabilitation on Metro-North Danbury Branch',
+        institution: 'CT Department of Transportation',
+        year: 'July 17, 2025',
+        url: 'https://portal.ct.gov/dot/ctdot-press-releases/2025/upcoming-track-work-on-the-metro-north-danbury-branch-line',
+      },
+    ],
+  },
+  {
+    category: 'Danbury Governance, Voting Rights & Healthcare',
+    items: [
+      {
+        label: 'Danbury FY25-26 Budget Release (24.99 Mill Rate, $199.4M School Support, 15 mi/yr Paving)',
+        institution: 'City of Danbury',
+        year: '2025',
+        url: 'http://www.danbury-ct.gov/m/newsflash/Home/Detail/118',
+      },
+      {
+        label: 'Danbury Delegation Secures $47.3M FY26-27 State Aid Increase ($250M+ 3-Year Total)',
+        institution: 'CT House Democrats / CGA',
+        year: 'June 3, 2025',
+        url: 'https://www.housedems.ct.gov/sites/default/files/Aid%20Funding%20Press%20Release%20-%20June%202025%20FINAL.pdf',
+      },
+      {
+        label: 'Democrats Sweep Danbury Municipal Elections; Mayor Alves Wins Second Term',
+        institution: 'Tribuna CT',
+        year: 'Nov 7, 2025',
+        url: 'https://tribunact.com/en/democrats-sweep-danbury-elections-alves-wins-second-term-as-mayor',
+      },
+      {
+        label: 'Governor Lamont Taps Danbury Mayor Roberto Alves as CT Democratic Party Chair',
+        institution: 'CT Mirror',
+        year: 'Nov 27, 2024',
+        url: 'https://ctmirror.org/2024/11/27/lamont-taps-danbury-mayor-roberto-alves-as-democratic-chair/',
+      },
+      {
+        label: 'Connecticut 2026 Election Preview & HB 5001 No-Excuse Absentee Voting',
+        institution: 'Ballotpedia',
+        year: 'Sept 30, 2026',
+        url: 'https://ballotpedia.org/Connecticut_election_preview,_2026',
+      },
+      {
+        label: '2026 State Election Enactments (HB 5001 Ballot Cure & Polling Buffer)',
+        institution: 'National Conference of State Legislatures (NCSL)',
+        year: '2026',
+        url: 'https://www.ncsl.org/elections-and-campaigns/2026-election-enactments',
+      },
+      {
+        label: 'Connecticut Reproductive Rights & Shield Law Protections',
+        institution: 'CT Office of the Attorney General',
+        year: '2025-2026',
+        url: 'https://portal.ct.gov/ag/general/reproductive-rights',
+      },
+      {
+        label: 'Connecticut Shield Law Strengthened for Telehealth and Reproductive Care',
+        institution: 'CT Mirror',
+        year: 'Mar 9, 2026',
+        url: 'https://ctmirror.org/2026/03/09/ct-shield-law-reproductive-care-telehealth-gender-affirming/',
+      },
+    ],
+  },
+];
+
+const totalSources = sourceGroups.reduce((sum, g) => sum + g.items.length, 0);
+
+const schema = {
+  pageType: 'AboutPage' as const,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'About & Sources', url: '/about' },
+  ],
+  about: [
+    { name: 'Danbury, Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q49198' },
+    { name: 'Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q779' },
+    { name: 'Democratic Party (United States)', sameAs: 'https://www.wikidata.org/wiki/Q29552' },
+  ],
+};
+---
+
+<BaseLayout
+  title="About VoteDanbury & Primary Sources | VoteDanbury"
+  description="Editorial standards, transparent Democratic perspective, and the complete primary-source public record index behind VoteDanbury."
+  schema={schema}
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Header -->
+    <header class="pb-8 border-b border-[#E2E8F0]">
+      <nav aria-label="Breadcrumb" class="mb-4 font-mono text-xs text-[#64748B]" data-nosnippet>
+        <a href="/" class="hover:text-[#1E4E8C] transition-colors">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-[#0F172A]">About &amp; Sources</span>
+      </nav>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+            Methodology &amp; Transparency
+          </p>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-[#0F172A]">
+            About VoteDanbury and Our Primary Sources
+          </h1>
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#334155]">
+            VoteDanbury is an independent voter education resource for Danbury, Connecticut. We publish free, unpaywalled local policy dossiers backed by {totalSources} verified public records, legislative filings, and Connecticut newsroom reports.
+          </p>
+        </div>
+        <time datetime="2026-12-08" class="font-mono text-xs text-[#64748B] shrink-0">
+          Updated: December 8, 2026
+        </time>
+      </div>
+    </header>
+
+    <!-- GEO Key Takeaways -->
+    <aside class="geo-summary my-8" aria-label="Key Takeaways">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+        Key Takeaways
+      </p>
+      <ul class="mt-3 space-y-2 text-sm sm:text-base leading-relaxed text-[#0F172A]">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>VoteDanbury writes from a transparent, pragmatic Democratic perspective focused on measurable outcomes in City Hall and Hartford, while presenting the strongest arguments from every side.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Every dollar figure, statute number, and vote total is anchored with its exact year, issuing institution, and clickable primary URL.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>VoteDanbury is an independent civic guide and is not an official website of the City of Danbury or the State of Connecticut.</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Section 1: Editorial Standards -->
+    <section class="py-8 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+        How does VoteDanbury verify facts and handle political perspective?
+      </h2>
+      <p class="geo-direct-answer mt-3 max-w-[70ch]">
+        VoteDanbury's editorial standard is a two-step verification policy that separates primary public records from political commentary. Every issue dossier first presents verified agency data and steel-manned arguments from both sides, then offers a clearly labeled pragmatic Democratic appraisal grounded in real funding and governance outcomes.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-[#E2E8F0] rounded-md p-6">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+            1. Honest Steel-Manning
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+            Voters deserve to hear the best version of every argument, not caricatures. On charter schools, data centers, affordable housing, and electric bills, we cite supporters and critics accurately and acknowledge unresolved problems such as the frozen $11,525 ECS foundation figure and single-track Danbury Branch rail.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#E2E8F0] rounded-md p-6">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+            2. Transparent Democratic Perspective
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+            We state our viewpoint plainly rather than hiding it behind fake neutrality. We believe Danbury families benefit most when local officials and Hartford legislators sit inside the governing majority, negotiate state school and infrastructure aid directly, and protect ratepayers and voting access.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-md p-5 text-sm text-[#334155]">
+        <strong class="text-[#0F172A]">Corrections &amp; Updates Policy:</strong> Public budgets, court rulings, and CTDOT timelines change. Whenever a state agency publishes a new Affordable Housing Appeals List, bond allocation, or legislative enactment, we update the relevant dossier and its visible verification date. Explore our <a href="/issues" class="text-[#1E4E8C] font-medium hover:underline">policy dossiers</a> or <a href="/leadership" class="text-[#1E4E8C] font-medium hover:underline">funding tracker</a> to review current citations.
+      </div>
+    </section>
+
+    <!-- Section 2: Complete Deduplicated Primary Source Index -->
+    <section class="py-10 border-t border-[#E2E8F0]" aria-labelledby="source-index-heading">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="source-index-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+          Complete Primary Source Index ({totalSources} Records)
+        </h2>
+        <span class="font-mono text-xs uppercase tracking-[0.12em] text-[#64748B]">
+          Verified through December 2026
+        </span>
+      </div>
+      <p class="mt-2 text-sm text-[#475569] max-w-[65ch]">
+        All statistics, bill numbers, and local timelines cited across VoteDanbury are sourced directly from the public documents and newsroom reports below.
+      </p>
+
+      <div class="mt-8 space-y-8">
+        {sourceGroups.map((group) => (
+          <div class="bg-white border border-[#E2E8F0] rounded-md p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C] pb-3 border-b border-[#E2E8F0]">
+              {group.category} ({group.items.length})
+            </h3>
+            <ul class="mt-4 divide-y divide-[#F1F5F9] text-sm">
+              {group.items.map((item) => (
+                <li class="py-2.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-[#1E4E8C] hover:text-[#163A6B] underline decoration-[#1E4E8C]/30 underline-offset-2"
+                  >
+                    {item.label}
+                  </a>
+                  <span class="font-mono text-xs text-[#64748B] shrink-0">
+                    {item.institution} ({item.year})
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

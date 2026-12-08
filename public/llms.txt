@@ -1,0 +1,19 @@
+# VoteDanbury
+
+> Independent, citation-backed voter education on Danbury, Connecticut local issues and state policy from a pragmatic Democratic perspective.
+
+## Core Pages
+
+- [VoteDanbury Home](https://votedanbury.org/): Independent civic explainers on Danbury local issues, Connecticut state policy, Hartford representation, and voter logistics.
+- [Danbury Local and State Issues Hub](https://votedanbury.org/issues): Searchable directory and comparison index of all five VoteDanbury local and state policy dossiers.
+- [Danbury Leadership and Hartford Results](https://votedanbury.org/leadership): Mayor Roberto Alves, City Council, Danbury's 2026 Hartford legislative delegation, and the $250M+ three-year state funding record.
+- [How to Vote in Danbury, Connecticut](https://votedanbury.org/vote): Actionable guide to voter registration, 14-day Early Voting, May 2026 HB 5001 No-Excuse Absentee Voting, and ballot cure rules.
+- [About VoteDanbury and Our Primary Sources](https://votedanbury.org/about): Editorial standards, transparent pragmatic Democratic framing, methodology, and complete index of primary public records.
+
+## Policy Dossiers
+
+- [Charter Schools and Danbury Public Schools](https://votedanbury.org/issues/charter-schools): Where Danbury Charter School stands in 2026, how Danbury High School West eases overcrowding, and what ECS funding means for Danbury families.
+- [Danbury Data Center Proposal and Energy](https://votedanbury.org/issues/data-center): Facts on the proposed data center at The Summit in Danbury, Connecticut's 2021 tax incentives, electric grid impacts, and resident concerns.
+- [Affordable Housing and 8-30g in Danbury](https://votedanbury.org/issues/affordable-housing): Danbury's 10.59% affordable housing share keeps it exempt from 8-30g. See how HB 8002, downtown zoning, and regional growth affect residents.
+- [I-84 Flex Lane, Roads, and Danbury Rail](https://votedanbury.org/issues/traffic-transit): Track CTDOT's $250M I-84 Danbury Flex Lane, Route 7 upgrades, 15-mile local road paving, and the Metro-North Danbury Branch rail debate.
+- [Connecticut State Issues for Danbury](https://votedanbury.org/issues/connecticut-state-issues): How Hartford decisions on ECS school funding, 2026 electric rate cuts, no-excuse absentee voting, and reproductive shield laws affect Danbury.

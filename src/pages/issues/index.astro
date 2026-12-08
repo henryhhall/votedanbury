@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IssueFilter from '../../components/IssueFilter';
+import type { IssueSummary } from '../../components/IssueFilter';
+import { formatISODate } from '../../lib/utils';
+
+const issues = (await getCollection('issues')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const serializedIssues: IssueSummary[] = issues.map((entry) => ({
+  id: entry.id,
+  title: entry.data.title,
+  shortTitle: entry.data.shortTitle,
+  description: entry.data.description,
+  category: entry.data.category,
+  statusBadge: entry.data.statusBadge,
+  directAnswer: entry.data.directAnswer,
+  keyTakeaways: entry.data.keyTakeaways,
+  primaryStat: entry.data.stats[0]
+    ? {
+        value: entry.data.stats[0].value,
+        label: entry.data.stats[0].label,
+      }
+    : undefined,
+  dateModified: formatISODate(entry.data.dateModified),
+}));
+
+const schema = {
+  pageType: 'CollectionPage' as const,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Issues', url: '/issues' },
+  ],
+  about: [
+    { name: 'Danbury, Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q49198' },
+    { name: 'Connecticut', sameAs: 'https://www.wikidata.org/wiki/Q779' },
+    { name: 'Charter school', sameAs: 'https://www.wikidata.org/wiki/Q12241709' },
+    { name: 'Data center', sameAs: 'https://www.wikidata.org/wiki/Q671224' },
+    { name: 'Affordable housing', sameAs: 'https://www.wikidata.org/wiki/Q4689034' },
+    { name: 'Interstate 84', sameAs: 'https://www.wikidata.org/wiki/Q94909' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Danbury Local & State Issues Hub | VoteDanbury"
+  description="Compare Danbury local policy dossiers and Connecticut state issues with primary sources, honest pros and cons, and key voter data."
+  schema={schema}
+>
+  <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Page Header -->
+    <header class="pb-8 border-b border-[#E2E8F0]">
+      <nav aria-label="Breadcrumb" class="mb-4 font-mono text-xs text-[#64748B]" data-nosnippet>
+        <a href="/" class="hover:text-[#1E4E8C] transition-colors">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-[#0F172A]">Issues</span>
+      </nav>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+            Policy Research Directory
+          </p>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-[#0F172A]">
+            Danbury Local and State Issues Hub
+          </h1>
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#334155]">
+            Five citation-backed dossiers covering the policy debates shaping Danbury property taxes, public schools, energy bills, housing, and highway transit. Filter by jurisdiction or search by bill number, corridor, or topic.
+          </p>
+        </div>
+        <time datetime="2026-12-08" class="font-mono text-xs text-[#64748B] shrink-0">
+          Last verified: December 8, 2026
+        </time>
+      </div>
+    </header>
+
+    <!-- GEO Key Takeaways -->
+    <aside class="geo-summary my-8" aria-label="Key Takeaways">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1E4E8C]">
+        Key Takeaways
+      </p>
+      <ul class="mt-3 space-y-2 text-sm sm:text-base leading-relaxed text-[#0F172A]">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Four dossiers examine Danbury municipal priorities (charter schools, The Summit data center proposal, affordable housing, and I-84/rail transit), and one tracks statewide Hartford legislation.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>Every dossier separates verified public-record facts, steel-manned arguments from both sides, and a transparent Democratic policy appraisal.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E4E8C]" aria-hidden="true" />
+          <span>All statistics link directly to primary agencies including CTDOT, the CT Department of Housing, the CT State Board of Education, PURA, and the City of Danbury.</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Direct Answer Section -->
+    <section class="py-6">
+      <h2 class="text-2xl font-bold tracking-tight text-[#0F172A]">
+        How are Danbury local issues connected to Connecticut state policy?
+      </h2>
+      <p class="geo-direct-answer mt-3 max-w-[70ch]">
+        Danbury municipal governance is directly shaped by Connecticut state statutes and budget formulas that govern school funding, energy rates, zoning appeals, and highway construction. Decisions in Hartford on ECS aid, 2021 data center tax incentives, HB 8002 housing rules, and CTDOT projects determine local property tax pressure and daily services.
+      </p>
+    </section>
+
+    <!-- Interactive Issue Filter Island -->
+    <section class="py-6" aria-label="Filterable Policy Dossiers">
+      <IssueFilter client:load issues={serializedIssues} />
+    </section>
+
+    <!-- Static HTML Summary Table for Direct Comparison & Crawler Clarity -->
+    <section class="py-10 border-t border-[#E2E8F0]">
+      <h2 class="text-2xl font-bold tracking-tight text-[#0F172A]">
+        At-a-Glance Danbury Policy Matrix
+      </h2>
+      <p class="mt-2 text-sm text-[#475569] max-w-[65ch]">
+        Compare current status, key verified metrics, and governing authorities across all five dossiers.
+      </p>
+
+      <div class="mt-6 overflow-x-auto bg-white border border-[#E2E8F0] rounded-md">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[#CBD5E1] bg-[#F8FAFC]">
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">
+                Policy Dossier
+              </th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">
+                Scope
+              </th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">
+                Current Status
+              </th>
+              <th class="py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#0F172A]">
+                Key Verified Metric
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0]">
+            {issues.map((issue) => (
+              <tr class="hover:bg-[#F8FAFC] transition-colors">
+                <td class="py-3.5 px-4 font-semibold text-[#0F172A]">
+                  <a href={`/issues/${issue.id}`} class="text-[#1E4E8C] hover:underline">
+                    {issue.data.shortTitle}
+                  </a>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-xs uppercase text-[#475569]">
+                  {issue.data.category === 'local' ? 'Local Danbury' : 'CT State'}
+                </td>
+                <td class="py-3.5 px-4 text-[#334155]">
+                  {issue.data.statusBadge}
+                </td>
+                <td class="py-3.5 px-4 text-[#334155]">
+                  {issue.data.stats[0]
+                    ? `${issue.data.stats[0].value} (${issue.data.stats[0].label})`
+                    : 'See dossier'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-6 text-sm">
+        <a href="/leadership" class="font-semibold text-[#1E4E8C] hover:text-[#163A6B]">
+          See who represents Danbury in City Hall and Hartford &rarr;
+        </a>
+        <a href="/vote" class="font-semibold text-[#1E4E8C] hover:text-[#163A6B]">
+          Review 2026 Danbury voting rules &rarr;
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

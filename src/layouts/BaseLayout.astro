@@ -1,0 +1,31 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Props as SEOHeadProps } from '../components/SEOHead.astro';
+import '../styles/globals.css';
+
+export interface Props extends SEOHeadProps {}
+
+const seoProps = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEOHead {...seoProps} />
+  </head>
+  <body class="min-h-[100dvh] flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#EFF5FC] selection:text-[#1E4E8C]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#1E4E8C] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-md"
+    >
+      Skip to main content
+    </a>
+    <Header currentPath={Astro.url.pathname} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
